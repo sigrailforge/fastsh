@@ -72,3 +72,11 @@ jobs:
             if (-not $proc.HasExited) { $proc.Kill() }
             $proc.Dispose()
           }
+
+      - name: Upload built fastsh.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastsh-windows-x86_64-msvc
+          path: target/release/fastsh.exe
+          if-no-files-found: error
+          retention-days: 7
